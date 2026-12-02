@@ -39,10 +39,8 @@ for i in range(len(dfs_test[0])):
 
 final_test = pd.DataFrame(rows_test)
 
-print("Final Train:")
-print(final_train)
-print("\nFinal Test:")
-print(final_test)
+print(f"Final Train: {len(final_train)} rows")
+print(f"Final Test: {len(final_test)} rows")
 
 os.makedirs("answer_only_datasets/gsm8k-mix", exist_ok=True)
 final_train.to_json("answer_only_datasets/gsm8k-mix/train.jsonl", orient="records", lines=True)

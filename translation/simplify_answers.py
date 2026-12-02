@@ -23,10 +23,15 @@ for dataset in os.listdir(datasets_path):
     train_data = [json.loads(line) for line in open(train_path, "r", encoding='utf-8') if line.strip()]
     test_data = [json.loads(line) for line in open(test_path, "r", encoding='utf-8') if line.strip()]
 
-    for i in range(len(train_data)):
-        train_data[i]["answer"] = train_truth[i]["answer"]
-    for i in range(len(test_data)):
-            train_data[i]["answer"] = train_truth[i]["answer"]
+    if len(train_data) != len(train_truth):
+        raise ValueError(f"{dataset}/train has {len(train_data)} rows; expected {len(train_truth)}")
+    if len(test_data) != len(test_truth):
+        raise ValueError(f"{dataset}/test has {len(test_data)} rows; expected {len(test_truth)}")
+
+    for row, truth in zip(train_data, train_truth):
+        row["answer"] = truth["answer"]
+    for row, truth in zip(test_data, test_truth):
+        row["answer"] = truth["answer"]
             
     os.makedirs((new_datasets_path / dataset), exist_ok=True)
     with open((new_datasets_path / dataset / "train.jsonl"), "w+") as f:

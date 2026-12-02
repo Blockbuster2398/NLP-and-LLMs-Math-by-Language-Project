@@ -9,6 +9,7 @@ __pycache__/
 
 # Adapter Weights
 */adapters
+*/adapters_old*
 *.sft
 
 # Distribution / packaging

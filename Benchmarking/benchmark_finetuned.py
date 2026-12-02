@@ -50,6 +50,7 @@ def extract_final_number(text):
     """Final number in `text`: after the last '####' if present, else the last number anywhere."""
     if text is None:
         return None
+    text = str(text)
     if "####" in text:
         text = text.split("####")[-1]
     nums = _NUM.findall(text)
@@ -83,7 +84,7 @@ def build_messages(example):
 def find_project_root():
     here = Path(__file__).resolve().parent
     for p in [here, *here.parents]:
-        if (p / "datasets").is_dir() and (p / "fine_tuning").is_dir():
+        if (p / "answer_only_datasets").is_dir() and (p / "fine_tuning").is_dir():
             return p
     return here.parent
 
